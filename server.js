@@ -4,7 +4,7 @@ const http = require('http');
 const app = express();
 app.use(express.json());
 
-let messages = [{ id: 1, text: "Привет из API!" }];
+let messages = [{ id: 1, text: "Добро пожаловать в ABC: Networks API!" }];
 
 app.get('/messages', (req, res) => {
   res.json(messages);
@@ -23,10 +23,11 @@ app.post('/messages', (req, res) => {
   res.status(201).json(newMessage);
 });
 
+// Запуск двух серверов на портах 3001 и 3002
 const createServer = (port) => {
   const server = http.createServer(app);
   server.listen(port, () => {
-    console.log(`✅ Сервер запущен на порту ${port}`);
+    console.log(`✅ ABC: Networks API запущен на порту ${port}`);
   });
 };
 
